@@ -14,16 +14,32 @@ class OpenAIInferenceService:
     def enabled(self) -> bool:
         return self._settings.enable_ai and self._client is not None
 
-    def summarize_missing_inputs(self, resource_type: str, values: dict) -> list[str]:
+    def suggest_assumptions(
+        self,
+        resource_type: str,
+        *,
+        missing_fields: list[str] | None = None,
+        ambiguity_notes: list[str] | None = None,
+    ) -> list[str]:
         if not self.enabled:
-            return ["AI inference disabled or OPENAI_API_KEY not configured."]
-        missing_keys = sorted(key for key, value in values.items() if value in (None, "", [], {}))
-        if not missing_keys:
             return []
+        missing_fields = sorted(missing_fields or [])
+        ambiguity_notes = ambiguity_notes or []
+        if not missing_fields and not ambiguity_notes:
+            return []
+
+        prompt_parts = [
+            "You are assisting a Terraform cost estimator.",
+            f"Create short, concrete assumption bullets for resource type {resource_type}.",
+        ]
+        if missing_fields:
+            prompt_parts.append(f"Missing pricing inputs: {', '.join(missing_fields)}.")
+        if ambiguity_notes:
+            prompt_parts.append(f"Pricing ambiguities: {'; '.join(ambiguity_notes)}.")
+        prompt_parts.append("Return only bullet lines, each under 18 words.")
+
         prompt = (
-            "You are assisting a Terraform cost estimator. "
-            f"List concise pricing assumptions for a {resource_type} resource when these attributes are missing: "
-            f"{', '.join(missing_keys)}."
+            " ".join(prompt_parts)
         )
         response = self._client.responses.create(
             model=self._settings.openai_model,

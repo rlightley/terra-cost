@@ -22,18 +22,11 @@ class DocumentationResearchService:
                     url="https://prices.azure.com/api/retail/prices",
                 )
             ],
-            "google": [
+            "azurerm": [
                 PricingReference(
-                    provider="google",
-                    title="GCP Cloud Billing Catalog API",
-                    url="https://cloudbilling.googleapis.com/v1/services",
-                )
-            ],
-            "gcp": [
-                PricingReference(
-                    provider="gcp",
-                    title="GCP Cloud Billing Catalog API",
-                    url="https://cloudbilling.googleapis.com/v1/services",
+                    provider="azure",
+                    title="Azure Retail Prices API",
+                    url="https://prices.azure.com/api/retail/prices",
                 )
             ],
         }

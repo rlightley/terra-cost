@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     openai_api_key: str | None = Field(default=None, alias="OPENAI_API_KEY")
     openai_model: str = Field(default="gpt-5-mini", alias="TERRA_COST_MODEL")
     currency: str = Field(default="USD", alias="TERRA_COST_CURRENCY")
-    clouds_csv: str = Field(default="aws,azure,gcp", alias="TERRA_COST_CLOUDS")
+    clouds_csv: str = Field(default="aws,azure", alias="TERRA_COST_CLOUDS")
     enable_ai: bool = Field(default=True, alias="TERRA_COST_ENABLE_AI")
     enable_doc_research: bool = Field(default=True, alias="TERRA_COST_ENABLE_DOC_RESEARCH")
 

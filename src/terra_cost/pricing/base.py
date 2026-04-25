@@ -22,20 +22,14 @@ class PricingProvider(ABC):
 class UnsupportedPricingProvider(PricingProvider):
     cloud = "unsupported"
 
-    def __init__(self, inference: OpenAIInferenceService | None = None) -> None:
-        self._inference = inference
-
     async def estimate(
         self,
         resource: TerraformResource,
         docs: DocumentationResearchService,
     ) -> EstimateLine:
-        assumptions = ["No pricing adapter is registered for this resource yet."]
-        if self._inference is not None:
-            assumptions.extend(self._inference.summarize_missing_inputs(resource.resource_type, resource.values))
         return EstimateLine(
             resource=resource,
-            assumptions=assumptions,
+            assumptions=["No pricing adapter is registered for this resource yet."],
             references=docs.default_references(resource.provider),
             supported=False,
         )

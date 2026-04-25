@@ -9,13 +9,14 @@ from terra_cost.models import EstimateReport, TerraformResource
 from terra_cost.pricing.engine import PricingEngine
 from terra_cost.pricing.providers import build_provider_registry
 from terra_cost.terraform.discovery import discover_terraform_files
-from terra_cost.terraform.loader import extract_resources, load_hcl_documents
+from terra_cost.terraform.evaluator import evaluate_terraform_project
+from terra_cost.terraform.loader import load_hcl_documents
 
 
 def scan(root: Path) -> list[TerraformResource]:
     terraform_files = discover_terraform_files(root)
     documents = load_hcl_documents(terraform_files)
-    return extract_resources(documents)
+    return evaluate_terraform_project(root, documents).resources
 
 
 async def estimate(root: Path) -> EstimateReport:

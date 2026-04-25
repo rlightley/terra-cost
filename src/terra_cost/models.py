@@ -12,6 +12,7 @@ class TerraformResource(BaseModel):
     name: str
     file_path: Path
     values: dict[str, Any] = Field(default_factory=dict)
+    provider_config: dict[str, Any] = Field(default_factory=dict)
 
     @property
     def identifier(self) -> str:
@@ -31,6 +32,10 @@ class EstimateLine(BaseModel):
     assumptions: list[str] = Field(default_factory=list)
     references: list[PricingReference] = Field(default_factory=list)
     supported: bool = False
+
+
+class TerraformScanResult(BaseModel):
+    resources: list[TerraformResource] = Field(default_factory=list)
 
 
 class EstimateReport(BaseModel):

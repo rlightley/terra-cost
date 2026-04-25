@@ -1,0 +1,44 @@
+[project]
+name = "terra-cost"
+version = "0.1.0"
+description = "Estimate infrastructure costs from Terraform projects."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "openai>=1.76.0",
+    "pydantic>=2.11.0",
+    "pydantic-settings>=2.8.0",
+    "python-hcl2>=5.1.1",
+    "rich>=14.0.0",
+    "tenacity>=9.0.0",
+    "typer>=0.15.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.5",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.11.7",
+]
+
+[project.scripts]
+terra-cost = "terra_cost.cli:app"
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/terra_cost"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
